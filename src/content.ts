@@ -29,6 +29,7 @@ export const works: Work[] = [
     url: 'https://queenbee-ieb.com/queenbee',
     urlLabel: 'queenbee-ieb.com',
     published: true,
+    tech: 'HTML · CSS · JavaScript · GSAP · ScrollTrigger',
     collection: { es: 'IEB Ingeniería Especializada', en: 'IEB Ingeniería Especializada' },
     medium: { es: 'Página comercial del producto', en: 'Product landing page' },
     text: {
