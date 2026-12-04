@@ -35,7 +35,6 @@ export const works: Work[] = [
       es: 'Carga de vehículos eléctricos para edificios, con un simulador interactivo que reparte la energía del parqueadero.',
       en: 'EV charging for residential buildings, with an interactive simulator that shares parking lot power between cars.',
     },
-    tech: 'C# · ASP.NET Core · Blazor · PostgreSQL · ECharts · ePayco',
   },
   {
     id: 'checkieb',
