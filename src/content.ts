@@ -30,10 +30,10 @@ export const works: Work[] = [
     urlLabel: 'queenbee-ieb.com',
     published: true,
     collection: { es: 'IEB Ingeniería Especializada', en: 'IEB Ingeniería Especializada' },
-    medium: { es: 'Sitio de producto con simulador interactivo', en: 'Product website with an interactive simulator' },
+    medium: { es: 'Página comercial del producto', en: 'Product landing page' },
     text: {
-      es: 'Carga de vehículos eléctricos para edificios, con un simulador interactivo que reparte la energía del parqueadero.',
-      en: 'EV charging for residential buildings, with an interactive simulator that shares parking lot power between cars.',
+      es: 'Página comercial de QueenBee, un servicio de carga de vehículos eléctricos para edificios que reparte la energía del parqueadero.',
+      en: 'Landing page for QueenBee, an EV charging service for residential buildings that shares parking lot power between cars.',
     },
   },
   {
@@ -155,7 +155,7 @@ const es = {
       points: [
         'Desarrollé más de 20 aplicaciones web, internas y para clientes.',
         'Mantengo y amplío la plataforma interna que usan 300 personas.',
-        'Construí los sitios de producto de QueenBee, Checkieb, IEB Runner e IEB VR.',
+        'Construí la página comercial de QueenBee y los sitios de producto de Checkieb, IEB Runner e IEB VR.',
         'Integré la pasarela ePayco para cobrar suscripciones con tarjeta, PSE y efectivo.',
         'Diseño y consumo APIs que conectan las aplicaciones con PostgreSQL.',
         'Aplico SEO y diseño responsive en todos los sitios públicos.',
@@ -223,7 +223,7 @@ const en: Copy = {
       points: [
         'Built 20+ web applications for internal teams and external clients.',
         'Maintain and extend the internal platform used by 300 people.',
-        'Built the product websites for QueenBee, Checkieb, IEB Runner and IEB VR.',
+        'Built the QueenBee landing page and the product websites for Checkieb, IEB Runner and IEB VR.',
         'Integrated the ePayco gateway for online subscription payments.',
         'Design and consume APIs that connect applications to PostgreSQL.',
         'Apply SEO and responsive design across all public websites.',
