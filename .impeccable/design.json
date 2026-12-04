@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:00:00Z",
+  "title": "Design System: Portafolio de Cristian Jaramillo García",
+  "extensions": {
+    "colorMeta": {
+      "cobalt": { "role": "primary", "displayName": "Azul Cobalto de Entrada", "canonical": "#2443d6", "tonalRamp": ["oklch(15% 0.06 266)", "oklch(25% 0.11 266)", "oklch(35% 0.16 266)", "oklch(45% 0.2 266)", "oklch(55% 0.19 266)", "oklch(65% 0.15 266)", "oklch(80% 0.08 266)", "oklch(95% 0.02 266)"] },
+      "vermilion": { "role": "secondary", "displayName": "Bermellón de Sala", "canonical": "#ef4a23", "tonalRamp": ["oklch(15% 0.05 36)", "oklch(25% 0.09 36)", "oklch(35% 0.13 36)", "oklch(45% 0.16 36)", "oklch(55% 0.19 36)", "oklch(65% 0.2 36)", "oklch(80% 0.1 36)", "oklch(95% 0.025 36)"] },
+      "yellow": { "role": "tertiary", "displayName": "Amarillo de Señalética", "canonical": "#ffd23f", "tonalRamp": ["oklch(15% 0.03 92)", "oklch(25% 0.05 92)", "oklch(35% 0.07 92)", "oklch(45% 0.09 92)", "oklch(55% 0.11 92)", "oklch(65% 0.13 92)", "oklch(80% 0.16 92)", "oklch(95% 0.06 92)"] },
+      "white": { "role": "neutral", "displayName": "Blanco de Galería", "canonical": "#f7f7f4", "tonalRamp": ["oklch(15% 0.003 106)", "oklch(25% 0.003 106)", "oklch(35% 0.004 106)", "oklch(45% 0.004 106)", "oklch(55% 0.004 106)", "oklch(65% 0.004 106)", "oklch(80% 0.004 106)", "oklch(97.5% 0.004 106)"] },
+      "ink": { "role": "neutral", "displayName": "Tinta", "canonical": "#121212", "tonalRamp": ["oklch(18% 0 0)", "oklch(25% 0 0)", "oklch(35% 0 0)", "oklch(45% 0 0)", "oklch(55% 0 0)", "oklch(65% 0 0)", "oklch(80% 0 0)", "oklch(95% 0 0)"] },
+      "label-white": { "role": "neutral", "displayName": "Blanco de Papel", "canonical": "#ffffff" },
+      "on-cobalt-2": { "role": "neutral", "displayName": "Texto secundario sobre cobalto", "canonical": "#dfe4fb" },
+      "on-vermilion-2": { "role": "neutral", "displayName": "Texto secundario sobre bermellón", "canonical": "#1f0b05" },
+      "on-yellow-2": { "role": "neutral", "displayName": "Texto secundario sobre amarillo", "canonical": "#2e2708" },
+      "on-white-2": { "role": "neutral", "displayName": "Texto secundario sobre blanco y metadatos de ficha", "canonical": "#3b3b37" },
+      "canvas-empty": { "role": "neutral", "displayName": "Lienzo vacío", "canonical": "#222222" }
+    },
+    "typographyMeta": {
+      "vinyl-name": { "displayName": "Vinilo de nombre", "purpose": "El nombre en tres líneas en el muro de entrada." },
+      "vinyl-room": { "displayName": "Vinilo de sala", "purpose": "Título de cada sala, pegado letra por letra una vez." },
+      "figure": { "displayName": "Cifras", "purpose": "Las tres cifras de la entrada y el cargo principal de la trayectoria." },
+      "headline": { "displayName": "Titular", "purpose": "Elementos de la trayectoria y lista de tecnologías del oficio." },
+      "label-title": { "displayName": "Título de ficha", "purpose": "Nombre de la obra en la ficha de sala; 1.875rem en el visor." },
+      "wall-text": { "displayName": "Texto de muro", "purpose": "Textos introductorios de sala, máx. 38ch, en el color secundario del muro." },
+      "body": { "displayName": "Cuerpo", "purpose": "Texto corrido y puntos de la trayectoria." },
+      "label": { "displayName": "Ficha", "purpose": "Cuerpo de las fichas; metadatos a 0.8125rem." },
+      "floor": { "displayName": "Piso", "purpose": "Franja inferior con el camino a la siguiente sala." },
+      "nav": { "displayName": "Directorio", "purpose": "Salas en el encabezado fijo." }
+    },
+    "shadows": [
+      { "name": "frame", "value": "0 2px 3px rgba(0,0,0,0.3), 0 34px 44px -22px rgba(0,0,0,0.55)", "purpose": "Obra colgada; la opacidad de la sombra larga (--shadow-a) sube de 0.15 a 0.55 al encenderse." },
+      { "name": "label", "value": "0 1px 2px rgba(0,0,0,0.18), 0 10px 18px -12px rgba(0,0,0,0.35)", "purpose": "Ficha de papel pegada al muro." },
+      { "name": "viewer-piece", "value": "0 40px 60px -30px rgba(0,0,0,0.9)", "purpose": "Obra ampliada en el visor sobre la sala oscurecida." },
+      { "name": "directory-solid", "value": "0 6px 18px -10px rgba(0,0,0,0.6)", "purpose": "Directorio cuando se vuelve sólido al hacer scroll." },
+      { "name": "spotlight", "value": "radial-gradient(ellipse 50% 50% at 50% 42%, rgba(255,252,240,0.5), rgba(255,252,240,0.16) 45%, transparent 70%)", "purpose": "Luz de foco de cada obra; soft-light en muros claros, screen (0.42/0.12) en cobalto." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Transiciones CSS de presión, hover de captura y flecha." },
+      { "name": "gsap-ease-out", "value": "expo.out", "purpose": "Entradas de GSAP y apertura del visor." },
+      { "name": "press", "value": "scale(0.97) 160ms ease-out", "purpose": "Presión de botones, piso, idioma y cerrar; los marcos usan 0.98." },
+      { "name": "vinyl-press", "value": "from opacity 0, yPercent -18, scale 1.08, rotate ±5°; 0.5s expo.out; stagger 0.03s (power1.in)", "purpose": "Vinilo que se pega letra por letra, una sola vez." },
+      { "name": "light-up", "value": "light opacity 0→1, --shadow-a 0.15→0.55; 0.6s power2.out", "purpose": "La obra se enciende al llegar." },
+      { "name": "vinyl-strip", "value": "clip-path inset(0 100% 0 0)→none; 0.7–0.8s power3.inOut", "purpose": "Grupos del oficio y correo del libro de visitas se descubren como tira." },
+      { "name": "viewer-open", "value": "FLIP desde el marco, 0.5s expo.out; sombra 0.4s power2.out; resto 0.3s power3.out stagger 0.05s", "purpose": "La obra se amplía desde su marco." },
+      { "name": "viewer-close", "value": "FLIP de vuelta, 0.32s power3.inOut", "purpose": "La obra vuelve a su marco." },
+      { "name": "dim-room", "value": "filter brightness(0.62) saturate(0.75); 250ms ease", "purpose": "Elegir una obra atenúa el resto de la sala." },
+      { "name": "walk", "value": "pin + scrub 0.6, ease none", "purpose": "Recorrido horizontal de la sala de proyectos, solo ≥1024×620 con movimiento permitido." },
+      { "name": "reduced-motion", "value": "sin GSAP; estado final desde CSS; visor fundido 0.2s", "purpose": "prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "480px" },
+      { "name": "viewer-narrow", "value": "560px" },
+      { "name": "tablet", "value": "900px" },
+      { "name": "walk", "value": "1024px and min-height 620px" },
+      { "name": "viewer-wide", "value": "1100px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Obra en marco",
+      "kind": "custom",
+      "refersTo": "frame",
+      "description": "Captura colgada en marco de tinta con luz de foco; abre el visor.",
+      "html": "<div class=\"ds-wall\"><div class=\"ds-work\"><span class=\"ds-light\"></span><button class=\"ds-frame\"><span class=\"ds-canvas\"></span></button></div></div>",
+      "css": ".ds-wall { background: #2443d6; padding: 56px 40px 32px; } .ds-work { position: relative; width: 260px; } .ds-light { position: absolute; left: 50%; top: -45%; width: 150%; height: 150%; transform: translateX(-50%); background: radial-gradient(ellipse 50% 50% at 50% 42%, rgba(255,252,240,0.42), rgba(255,252,240,0.12) 45%, transparent 70%); mix-blend-mode: screen; pointer-events: none; } .ds-frame { position: relative; display: block; width: 100%; background: #121212; padding: 10px; border: 0; border-radius: 0; cursor: pointer; box-shadow: 0 2px 3px rgba(0,0,0,0.3), 0 34px 44px -22px rgba(0,0,0,0.55); transition: transform 160ms cubic-bezier(0.23,1,0.32,1); } .ds-canvas { display: block; aspect-ratio: 16 / 10; background: repeating-linear-gradient(135deg, #1b1b1b 0 14px, #202020 14px 28px); } .ds-frame:active { transform: scale(0.98); } .ds-frame:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }"
+    },
+    {
+      "name": "Ficha de sala",
+      "kind": "card",
+      "refersTo": "label",
+      "description": "Papel blanco recto junto a la obra, con datos reales.",
+      "html": "<div class=\"ds-label\"><p class=\"ds-label-title\">QueenBee</p><p class=\"ds-label-medium\">Sitio de producto con simulador</p><p class=\"ds-label-meta\"><span class=\"ds-label-flag\">Sin publicar</span> · Independiente</p><a class=\"ds-label-link\" href=\"#\">queenbee-ieb.com <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\"><path d=\"M7 17 17 7M8 7h9v9\"/></svg></a></div>",
+      "css": ".ds-label { background: #fff; color: #121212; padding: 16px 18px 18px; width: 260px; font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; font-size: 0.9375rem; line-height: 1.4; box-shadow: 0 1px 2px rgba(0,0,0,0.18), 0 10px 18px -12px rgba(0,0,0,0.35); } .ds-label-title { font-size: 1.5rem; line-height: 1.05; font-weight: 800; font-stretch: 110%; letter-spacing: -0.01em; margin: 0 0 6px; } .ds-label-medium { font-style: italic; color: #3b3b37; margin: 0 0 10px; } .ds-label-meta { font-size: 0.8125rem; color: #3b3b37; margin: 0; } .ds-label-flag { background: #ef4a23; color: #121212; font-weight: 800; padding: 1px 6px; } .ds-label-link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } .ds-label-link:focus-visible { outline: 3px solid #121212; outline-offset: 4px; }"
+    },
+    {
+      "name": "Botón blanco",
+      "kind": "button",
+      "refersTo": "button-white",
+      "description": "Acción principal sobre cobalto; hover a amarillo.",
+      "html": "<div style=\"background:#2443d6;padding:24px\"><a class=\"ds-btn-white\" href=\"#\">Escríbeme <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-btn-white { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; background: #fff; color: #121212; font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; font-weight: 800; font-size: 1.0625rem; text-decoration: none; border: 2px solid transparent; border-radius: 0; transition: transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 150ms ease; } .ds-btn-white:hover { background: #ffd23f; } .ds-btn-white:active { transform: scale(0.97); } .ds-btn-white:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }"
+    },
+    {
+      "name": "Botón de línea",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Acción secundaria sobre cobalto: borde de 2px en currentColor.",
+      "html": "<div style=\"background:#2443d6;padding:24px\"><button class=\"ds-btn-line\">Copiar correo</button></div>",
+      "css": ".ds-btn-line { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; min-width: 11.5rem; padding: 0 24px; background: transparent; color: #fff; font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; font-weight: 800; font-size: 1.0625rem; border: 2px solid currentColor; border-radius: 0; cursor: pointer; transition: transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 150ms ease; } .ds-btn-line:hover { background: rgba(255,255,255,0.1); } .ds-btn-line:active { transform: scale(0.97); } .ds-btn-line:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }"
+    },
+    {
+      "name": "Botón de tinta",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Visitar el sitio, dentro de la ficha del visor.",
+      "html": "<a class=\"ds-btn-ink\" href=\"#\">Visitar el sitio <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\"><path d=\"M7 17 17 7M8 7h9v9\"/></svg></a>",
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; background: #121212; color: #fff; font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; font-weight: 800; font-size: 1.0625rem; text-decoration: none; border: 2px solid transparent; border-radius: 0; transition: transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 150ms ease; } .ds-btn-ink:hover { background: #2a2a2a; } .ds-btn-ink:active { transform: scale(0.97); } .ds-btn-ink:focus-visible { outline: 3px solid #121212; outline-offset: 4px; }"
+    },
+    {
+      "name": "Piso",
+      "kind": "nav",
+      "refersTo": "floor-on-light-wall",
+      "description": "Franja inferior del muro con el camino a la siguiente sala y la acción de contacto.",
+      "html": "<div class=\"ds-floor\"><a class=\"ds-floor-room\" href=\"#\">Sala 1 · Proyectos <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\"><path d=\"M12 5v14M6 13l6 6 6-6\"/></svg></a><a class=\"ds-floor-action\" href=\"#\">Escríbeme</a></div>",
+      "css": ".ds-floor { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; padding: 0 32px; background: color-mix(in oklab, #2443d6 74%, #000); color: #fff; font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; font-size: 1.25rem; font-weight: 800; font-stretch: 108%; } .ds-floor a { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: inherit; text-decoration: none; white-space: nowrap; } .ds-floor-room:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 3px; } .ds-floor .ds-floor-action { background: #fff; color: #121212; padding: 0 22px; transition: transform 160ms cubic-bezier(0.23,1,0.32,1); } .ds-floor-action:active { transform: scale(0.97); } .ds-floor a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }"
+    },
+    {
+      "name": "Directorio de salas",
+      "kind": "nav",
+      "refersTo": "directory-solid",
+      "description": "Encabezado fijo con las salas y el selector ES/EN; tinta sólida al hacer scroll.",
+      "html": "<header class=\"ds-dir\"><a class=\"ds-dir-name\" href=\"#\">Cristian Jaramillo</a><nav><a href=\"#\" aria-current=\"location\">Proyectos</a><a href=\"#\">Trayectoria</a><a href=\"#\">Oficio</a></nav><button class=\"ds-lang\"><span class=\"is-on\">ES</span><span>EN</span></button></header>",
+      "css": ".ds-dir { display: flex; align-items: center; gap: 24px; height: 64px; padding: 0 32px; background: #121212; color: #fff; font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; box-shadow: 0 6px 18px -10px rgba(0,0,0,0.6); } .ds-dir-name { font-weight: 800; font-stretch: 108%; font-size: 0.9375rem; color: inherit; text-decoration: none; } .ds-dir nav { margin-left: auto; display: flex; gap: 4px; } .ds-dir nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 0.9375rem; font-weight: 600; color: inherit; text-decoration: none; text-underline-offset: 6px; text-decoration-thickness: 2px; } .ds-dir nav a[aria-current], .ds-dir nav a:hover { text-decoration: underline; } .ds-dir a:focus-visible, .ds-lang:focus-visible { outline: 3px solid #fff; outline-offset: 4px; } .ds-lang { display: inline-flex; gap: 2px; min-height: 44px; background: none; border: 0; color: inherit; font: inherit; font-weight: 700; font-size: 0.875rem; cursor: pointer; } .ds-lang span { padding: 6px 8px; border: 2px solid transparent; opacity: 0.88; } .ds-lang span.is-on { border-color: currentColor; opacity: 1; } .ds-lang:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Título en vinilo",
+      "kind": "custom",
+      "refersTo": "vinyl-room",
+      "description": "Título de sala en Archivo 900 expandido sobre su muro.",
+      "html": "<div class=\"ds-vinyl-wall\"><h2 class=\"ds-vinyl\">Trayectoria</h2></div>",
+      "css": ".ds-vinyl-wall { background: #ffd23f; padding: 40px 32px; } .ds-vinyl { margin: 0; font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; font-weight: 900; font-stretch: 118%; letter-spacing: -0.03em; line-height: 0.86; font-size: 4.5rem; color: #121212; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Exposición",
+    "overview": "El portafolio es un museo de una sola planta: cada sección es una sala con su muro pintado a sangre, su título rotulado en vinilo y sus obras colgadas. El visitante entra por el muro cobalto, recorre la sala de proyectos, pasa por trayectoria y oficio, y sale por el libro de visitas. La tipografía es material de obra, no decoración: Archivo expandido en 900 ocupa el muro a escala monumental, y todo lo demás (texto de muro, fichas, piso) se subordina a ella.\n\nLa densidad es de galería: pocas piezas por muro, aire generoso entre ellas, y la información puntual vive en fichas blancas pegadas junto a cada obra. La profundidad no viene de tarjetas ni de capas de interfaz, sino de la escena física: el marco negro proyecta su sombra sobre el muro y una luz de foco cálida lo ilumina desde arriba. Las esquinas son rectas en todo lo que pertenece a la sala.\n\nEl sistema rechaza explícitamente el hero oscuro con saludo, botones y fila de tarjetas (ver el contrato de dirección en `.impeccable/surfaces/portafolio-index-html.md`).",
+    "keyCharacteristics": [
+      "Cuatro muros, cuatro colores planos, más tinta casi negra.",
+      "Una sola familia tipográfica variable; la jerarquía se construye con peso y ancho, no con otra fuente.",
+      "Obras como capturas en marco negro con luz de foco radial.",
+      "Fichas de sala blancas, rectas, con sombra corta.",
+      "Franja de piso al pie de cada muro con el camino a la siguiente sala.",
+      "Movimiento con gramática de montaje: vinilo que se pega, luces que se encienden, obras que se amplían desde su marco."
+    ],
+    "rules": [
+      { "name": "The Four Walls Rule", "body": "Hay exactamente cuatro colores de muro: cobalto, bermellón, amarillo y blanco. Una sala nueva repite uno de ellos; nunca se agrega un quinto, ni un degradado de muro, ni un tinte intermedio.", "section": "colors" },
+      { "name": "The Wall Carries Its Ink Rule", "body": "Cada muro define su par de texto (principal y secundario) y su color de foco. Cobalto lleva blanco; bermellón, amarillo y blanco llevan tinta. El anillo de foco toma siempre el color del texto del muro donde está.", "section": "colors" },
+      { "name": "The Vinyl Rule", "body": "Los títulos de sala se escriben en vinilo: Archivo 900, ancho 118%, interlineado 0.86, -0.03em, en el color de texto del muro. El texto real queda para lectores de pantalla y las letras sueltas existen solo para la animación; las palabras nunca se parten.", "section": "typography" },
+      { "name": "The One Family Rule", "body": "Toda la jerarquía sale de Archivo Variable moviendo peso (400–900) y ancho (100–118%). No se introduce una segunda familia ni una fuente del sistema como display.", "section": "typography" },
+      { "name": "The Spotlight Rule", "body": "Toda obra lleva su luz de foco: un degradado radial cálido (rgba(255,252,240,…)) sobre el muro, por encima del marco. Es el único degradado del sistema sobre los muros.", "section": "elevation" },
+      { "name": "The Dim The Room Rule", "body": "Elegir una obra (hover con puntero fino, o foco de teclado en la entrada) atenúa las demás obras de la sala a brightness(0.62) saturate(0.75) en 250ms.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** pintar cada sala nueva con uno de los cuatro muros (cobalto, bermellón, amarillo, blanco) y su par de texto propio.",
+      "**Do** titular cada sala en vinilo: Archivo 900, ancho 118%, interlineado 0.86, -0.03em.",
+      "**Do** colgar cada obra en marco de tinta con su luz de foco y una ficha blanca recta junto a ella.",
+      "**Do** cerrar cada muro con su franja de piso hacia la siguiente sala: muro oscurecido sobre cobalto, tinta sobre amarillo y blanco.",
+      "**Do** abrir las obras desde su propio marco y devolverlas a él al cerrar.",
+      "**Do** escribir cada animación nueva dentro de `gsap.matchMedia` con la condición `(prefers-reduced-motion: no-preference)`, y dejar el estado final visible en el CSS.",
+      "**Do** limitar los hover a `(hover: hover) and (pointer: fine)` y dar a todo lo pulsable una presión de 0.97–0.98 en 160ms.",
+      "**Do** mantener cada texto en ES y EN desde `content.ts`."
+    ],
+    "donts": [
+      "**Don't** agregar un quinto color de muro ni pintar un muro con degradado.",
+      "**Don't** introducir una segunda familia tipográfica ni una fuente del sistema como display.",
+      "**Don't** redondear esquinas de marcos, fichas, botones o pisos; la curvatura queda solo para objetos representados como el celular.",
+      "**Don't** convertir las obras en una fila de tarjetas con sombra y borde redondeado.",
+      "**Don't** repetir una animación de entrada al volver a pasar por una sala: el vinilo se pega una vez."
+    ]
+  }
+}
