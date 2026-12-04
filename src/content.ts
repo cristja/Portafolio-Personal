@@ -35,6 +35,7 @@ export const works: Work[] = [
       es: 'Carga de vehículos eléctricos para edificios, con un simulador interactivo que reparte la energía del parqueadero.',
       en: 'EV charging for residential buildings, with an interactive simulator that shares parking lot power between cars.',
     },
+    tech: 'C# · ASP.NET Core · Blazor · PostgreSQL · ECharts · ePayco',
   },
   {
     id: 'checkieb',
@@ -50,6 +51,7 @@ export const works: Work[] = [
       es: 'App de inspección HSEQ sin conexión: carga animada, narrativa con scroll y planes con pago en línea.',
       en: 'Offline-first HSEQ inspection app: animated loader, scroll storytelling and plans with online payment.',
     },
+    tech: 'Next.js · React · TypeScript · Tailwind CSS · Three.js · GSAP',
   },
   {
     id: 'runner',
@@ -65,6 +67,7 @@ export const works: Work[] = [
       es: 'Capacitación gamificada tipo endless runner, con demo jugable y suscripciones.',
       en: 'Gamified training built as an endless runner game, with a playable demo and subscriptions.',
     },
+    tech: 'PHP · PostgreSQL · Bootstrap · jQuery · ePayco',
   },
   {
     id: 'vr',
@@ -80,6 +83,7 @@ export const works: Work[] = [
       es: 'Más de 17 experiencias de realidad virtual para formación en seguridad industrial.',
       en: '17+ virtual reality experiences for industrial safety training.',
     },
+    tech: 'PHP · PostgreSQL · Bootstrap · jQuery · Lottie · ePayco',
   },
   {
     id: 'torna',
@@ -131,7 +135,7 @@ const es = {
   intro: 'Trabajo de punta a punta, de la base de datos a la interfaz. Obras construidas en Medellín.',
   figures: [
     { n: '20+', label: 'aplicaciones web construidas' },
-    { n: '~300', label: 'personas usan la plataforma que mantengo' },
+    { n: '300', label: 'personas usan la plataforma que mantengo' },
     { n: '4', label: 'sitios de producto en producción' },
   ],
   writeMe: 'Escríbeme',
@@ -151,7 +155,7 @@ const es = {
       where: 'IEB Ingeniería Especializada S.A. · Medellín',
       points: [
         'Desarrollé más de 20 aplicaciones web, internas y para clientes.',
-        'Mantengo y amplío la plataforma interna que usan cerca de 300 personas.',
+        'Mantengo y amplío la plataforma interna que usan 300 personas.',
         'Construí los sitios de producto de QueenBee, Checkieb, IEB Runner e IEB VR.',
         'Integré la pasarela ePayco para cobrar suscripciones con tarjeta, PSE y efectivo.',
         'Diseño y consumo APIs que conectan las aplicaciones con PostgreSQL.',
@@ -199,7 +203,7 @@ const en: Copy = {
   intro: 'I work end to end, from the database to the interface. Work built in Medellín, Colombia.',
   figures: [
     { n: '20+', label: 'web applications built' },
-    { n: '~300', label: 'people use the platform I maintain' },
+    { n: '300', label: 'people use the platform I maintain' },
     { n: '4', label: 'product websites in production' },
   ],
   writeMe: 'Write to me',
@@ -219,7 +223,7 @@ const en: Copy = {
       where: 'IEB Ingeniería Especializada S.A. · Medellín',
       points: [
         'Built 20+ web applications for internal teams and external clients.',
-        'Maintain and extend the internal platform used by about 300 people.',
+        'Maintain and extend the internal platform used by 300 people.',
         'Built the product websites for QueenBee, Checkieb, IEB Runner and IEB VR.',
         'Integrated the ePayco gateway for online subscription payments.',
         'Design and consume APIs that connect applications to PostgreSQL.',
