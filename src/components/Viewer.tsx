@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import gsap from 'gsap'
 import type { Work } from '../content'
 import { useLang } from '../i18n'
+import { pauseSmooth, resumeSmooth } from '../smooth'
 
 interface Props {
   work: Work | null
@@ -42,6 +43,7 @@ export function Viewer({ work, origin, onClosed }: Props) {
     const html = document.documentElement
     const scrollbar = window.innerWidth - html.clientWidth
     html.style.overflow = 'hidden'
+    pauseSmooth()
     html.style.paddingRight = `${scrollbar}px`
 
     const shade = root.current.querySelector('.viewer-shade')
@@ -66,6 +68,7 @@ export function Viewer({ work, origin, onClosed }: Props) {
       tl.kill()
       html.style.overflow = ''
       html.style.paddingRight = ''
+      resumeSmooth()
     }
   }, [work, origin])
 

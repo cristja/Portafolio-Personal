@@ -48,18 +48,24 @@ export function Artwork({ work, size = 'mid', onOpen, eager }: FrameProps) {
 }
 
 /** Ficha de sala: datos reales de la obra. */
-export function Label({ work, compact }: { work: Work; compact?: boolean }) {
+export function Label({ work, compact, short }: { work: Work; compact?: boolean; short?: boolean }) {
   const { lang, t } = useLang()
   return (
     <div className={`label ${compact ? 'label--compact' : ''}`}>
       <p className="label-title">{work.title}</p>
       <p className="label-medium">{work.medium[lang]}</p>
-      {!compact && <p className="label-text">{work.text[lang]}</p>}
+      {!compact && !short && <p className="label-text">{work.text[lang]}</p>}
       <p className="label-meta">
         {work.published ? work.collection[lang] : <span className="label-flag">{t.unpublished}</span>}
         {!work.published && <span> · {work.collection[lang].split('·')[0].trim()}</span>}
       </p>
-      {work.tech && !compact && <p className="label-tech">{work.tech}</p>}
+      {work.tech && !compact && (
+        <ul className="label-chips">
+          {work.tech.split(' · ').map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+      )}
       {work.url && (
         <a className="label-link" href={work.url} target="_blank" rel="noopener noreferrer">
           {work.urlLabel}

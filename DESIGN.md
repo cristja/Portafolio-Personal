@@ -7,6 +7,8 @@ colors:
   yellow: "#ffd23f"
   white: "#f7f7f4"
   ink: "#121212"
+  red: "#c8102e"
+  green: "#1e7a4c"
   label-white: "#ffffff"
   on-cobalt-2: "#dfe4fb"
   on-vermilion-2: "#1f0b05"
@@ -179,6 +181,9 @@ Cuatro pinturas de muro saturadas y planas, una tinta casi negra y un blanco pur
 ### Tertiary
 - **Amarillo de Señalética** (yellow): muro de la sala de trayectoria. Fuera de su muro es el color de la selección de texto, del enlace de salto y del hover del botón blanco.
 
+### Accents
+- **Rojo Bauhaus** (red) y **Verde de Taller** (green): acentos, nunca muros. Aparecen en piezas de las antesalas Bauhaus, en los bloques de logros de trayectoria (alternando con tinta), en los pictogramas de la línea de tiempo (verde), en las estrellas de la cinta de oficio y en el pictograma de una ficha de oficio al pasar el mouse (verde). Sobre ellos el texto pequeño es blanco tibio (≥4.6:1) y las cifras grandes amarillo (≥3.6:1, texto grande). El rojo es más profundo que el bermellón para que no se confundan; ninguno de los dos codifica significado por sí solo.
+
 ### Neutral
 - **Blanco de Galería** (white): muro de la sala de oficio; también el fondo de la barra de desplazamiento. Es un blanco tibio, distinto del papel de las fichas.
 - **Blanco de Papel** (label-white): fichas de sala, botón blanco, acción del piso, botón de cerrar del visor, y el texto sobre cobalto y sobre tinta.
@@ -187,7 +192,7 @@ Cuatro pinturas de muro saturadas y planas, una tinta casi negra y un blanco pur
 - **Lienzo vacío** (canvas-empty): fondo del lienzo mientras carga la captura; la obra sin captura se muestra como rayado diagonal en dos tintas oscuras.
 
 ### Named Rules
-**The Four Walls Rule.** Hay exactamente cuatro colores de muro: cobalto, bermellón, amarillo y blanco. Una sala nueva repite uno de ellos; nunca se agrega un quinto, ni un degradado de muro, ni un tinte intermedio.
+**The Four Walls Rule.** Hay exactamente cuatro colores de muro: cobalto, bermellón, amarillo y blanco. Una sala nueva repite uno de ellos; nunca se agrega un quinto, ni un degradado de muro, ni un tinte intermedio. El rojo y el verde son acentos: viven en piezas y fichas, nunca pintan un muro.
 
 **The Wall Carries Its Ink Rule.** Cada muro define su par de texto (principal y secundario) y su color de foco. Cobalto lleva blanco; bermellón, amarillo y blanco llevan tinta. El anillo de foco toma siempre el color del texto del muro donde está.
 

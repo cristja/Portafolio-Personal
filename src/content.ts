@@ -147,6 +147,7 @@ const es = {
   projectsTitle: 'Proyectos',
   projectsIntro: 'Seis obras: cuatro en producción para IEB y dos independientes que aún no salen al público. Ábrelas para verlas de cerca.',
   hint: 'Desplázate para recorrer la sala',
+  scrollCue: 'Baja para entrar',
   careerTitle: 'Trayectoria',
   career: [
     {
@@ -165,6 +166,15 @@ const es = {
     { when: '2024 – 2025', what: 'Tecnólogo en Producción de Multimedia', where: 'SENA', points: [] },
     { when: '2022 – 2023', what: 'Bachiller Técnico en Diseño e Integración de Multimedia', where: 'I.E. La Esperanza', points: [] },
   ],
+  tiles: [
+    { icon: 'apps', big: '20+', small: 'aplicaciones web, internas y para clientes' },
+    { icon: 'users', big: '300', small: 'personas usan la plataforma que mantengo' },
+    { icon: 'sites', big: '4', small: 'sitios de producto: QueenBee, Checkieb, Runner, VR' },
+    { icon: 'card', big: 'ePayco', small: 'pagos con tarjeta, PSE y efectivo' },
+    { icon: 'db', big: 'APIs', small: 'que conectan las aplicaciones con PostgreSQL' },
+    { icon: 'seo', big: 'SEO', small: 'y diseño responsive en los sitios públicos' },
+  ],
+  careerStatement: 'Trabajo de punta a punta, de la base de datos a la interfaz, con JavaScript, React, Next.js, Node.js, PHP y PostgreSQL.',
   selfTaught: 'Desarrollo de software: autodidacta, consolidado en IEB.',
   languagesTitle: 'Idiomas',
   languages: [
@@ -215,6 +225,7 @@ const en: Copy = {
   projectsTitle: 'Projects',
   projectsIntro: 'Six works: four in production for IEB and two independent ones not yet released. Open them to look closer.',
   hint: 'Scroll to walk through the room',
+  scrollCue: 'Scroll to step inside',
   careerTitle: 'Career',
   career: [
     {
@@ -233,6 +244,15 @@ const en: Copy = {
     { when: '2024 – 2025', what: 'Technologist Degree in Multimedia Production', where: 'SENA', points: [] },
     { when: '2022 – 2023', what: 'Technical High School Diploma in Multimedia Design', where: 'I.E. La Esperanza', points: [] },
   ],
+  tiles: [
+    { icon: 'apps', big: '20+', small: 'web apps for internal teams and clients' },
+    { icon: 'users', big: '300', small: 'people use the platform I maintain' },
+    { icon: 'sites', big: '4', small: 'product sites: QueenBee, Checkieb, Runner, VR' },
+    { icon: 'card', big: 'ePayco', small: 'card, PSE and cash payments' },
+    { icon: 'db', big: 'APIs', small: 'connecting applications to PostgreSQL' },
+    { icon: 'seo', big: 'SEO', small: 'and responsive design on public sites' },
+  ],
+  careerStatement: 'I work end to end, from the database to the interface, with JavaScript, React, Next.js, Node.js, PHP and PostgreSQL.',
   selfTaught: 'Software development: self-taught, proven at IEB.',
   languagesTitle: 'Languages',
   languages: [

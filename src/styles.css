@@ -6,6 +6,9 @@
   --yellow: #ffd23f;
   --white: #f7f7f4;
   --ink: #121212;
+  /* Acentos (nunca muro): rojo Bauhaus y verde, para piezas, fichas y marcas. */
+  --red: #c8102e;
+  --green: #1e7a4c;
 
   --font: 'Archivo Variable', Archivo, system-ui, sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -355,11 +358,11 @@ ol {
   box-shadow:
     0 2px 3px rgba(0, 0, 0, 0.3),
     0 34px 44px -22px rgba(0, 0, 0, var(--shadow-a));
-  transition: transform 160ms var(--ease-out), filter 250ms ease;
+  transition: scale 160ms var(--ease-out), filter 250ms ease;
   --focus: var(--on-wall);
 }
 .frame:active {
-  transform: scale(0.98);
+  scale: 0.98;
 }
 .canvas {
   display: block;
@@ -372,11 +375,11 @@ ol {
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  transition: transform 500ms var(--ease-out);
+  transition: scale 500ms var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
   .frame:hover .canvas img {
-    transform: scale(1.025);
+    scale: 1.025;
   }
   /* Elegir una obra atenúa el resto de la sala */
   .entrance-wall:has(.frame:hover) .work:not(:has(.frame:hover)) .frame,
@@ -758,7 +761,7 @@ ol {
   grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr);
   gap: 8px 32px;
   padding: 24px 0;
-  border-bottom: 1px solid rgba(18, 18, 18, 0.35);
+  position: relative;
 }
 .timeline-when {
   font-weight: 800;
@@ -887,6 +890,7 @@ ol {
   margin-bottom: clamp(28px, 5vh, 48px);
 }
 .guest-mail {
+  position: relative;
   display: inline-block;
   font-size: clamp(1.25rem, 0.4rem + 5.2vw, 4.75rem);
   font-weight: 800;
@@ -894,10 +898,9 @@ ol {
   letter-spacing: -0.02em;
   line-height: 1.05;
   overflow-wrap: normal;
-  text-decoration: underline;
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.14em;
+  text-decoration: none;
   margin-bottom: 28px;
+  padding-bottom: 0.32em;
 }
 .guest-actions {
   display: flex;
@@ -1086,5 +1089,592 @@ ol {
   }
   .viewer-phone {
     display: none;
+  }
+}
+
+
+/* ================= v2: movimiento ================= */
+
+.magnet {
+  display: inline-block;
+}
+
+/* Recorrido de la exposición, bajo el directorio */
+.tour {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--yellow);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour {
+    display: none;
+  }
+}
+
+/* Señal para bajar en la entrada */
+.scroll-cue {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-left: auto;
+  margin-right: 24px;
+}
+.scroll-cue-line {
+  position: relative;
+  width: 2px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
+.scroll-cue-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: translateY(-100%);
+  animation: cue 1.8s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+}
+@keyframes cue {
+  to {
+    transform: translateY(100%);
+  }
+}
+@media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .scroll-cue {
+    display: inline-flex;
+  }
+}
+
+/* Proyectos: número al fondo y barra de recorrido */
+.exhibit {
+  position: relative;
+}
+.exhibit-n {
+  position: absolute;
+  z-index: -1;
+  left: -0.08em;
+  top: -0.62em;
+  font-size: clamp(7rem, 16vw, 16rem);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(18, 18, 18, 0.28);
+  pointer-events: none;
+  user-select: none;
+}
+.projects-track {
+  isolation: isolate;
+}
+.projects-progress {
+  display: none;
+}
+@media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .exhibit-n {
+    top: 50%;
+    left: 50%;
+    translate: -50% -58%;
+    font-size: min(46vh, 30vw);
+  }
+  .projects-progress {
+    display: block;
+    position: absolute;
+    left: var(--pad);
+    right: var(--pad);
+    bottom: clamp(20px, 4vh, 36px);
+    height: 3px;
+    background: rgba(18, 18, 18, 0.2);
+  }
+  .projects-progress span {
+    display: block;
+    height: 100%;
+    background: var(--ink);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+}
+
+/* Trayectoria: frase que se enciende y cinta de cada entrada */
+.statement-pin {
+  min-height: 0;
+}
+.statement {
+  font-size: clamp(1.9rem, 1rem + 3.6vw, 4.6rem);
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  max-width: 20ch;
+  margin-bottom: clamp(56px, 10vh, 110px);
+  text-wrap: balance;
+}
+.statement-w {
+  display: inline;
+}
+.tape {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: 0 50%;
+}
+@media (min-width: 900px) {
+  .timeline-main .timeline-when {
+    position: sticky;
+    top: calc(var(--dir-h) + 28px);
+    align-self: start;
+  }
+}
+@media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .statement-pin {
+    min-height: 100vh;
+    display: grid;
+    align-content: center;
+  }
+  .statement {
+    margin-bottom: 0;
+  }
+}
+
+/* Oficio: cintas que corren */
+.marquee {
+  overflow: hidden;
+  padding: clamp(8px, 2vh, 20px) 0;
+  border-block: 3px solid var(--ink);
+  display: grid;
+  gap: 4px;
+}
+.marquee-row {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-flex;
+  will-change: transform;
+}
+.marquee-seq {
+  display: inline-flex;
+  flex: none;
+}
+.marquee-item {
+  font-size: clamp(2.4rem, 1rem + 6vw, 7rem);
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  padding-right: 0.45em;
+}
+.marquee-item::after {
+  content: '✶';
+  display: inline-block;
+  margin-left: 0.45em;
+  font-size: 0.5em;
+  vertical-align: middle;
+  color: var(--vermilion);
+  -webkit-text-stroke: 0;
+}
+.marquee-item:nth-child(3n + 1)::after {
+  color: var(--red);
+}
+.marquee-item:nth-child(3n + 2)::after {
+  color: var(--green);
+}
+.marquee-row--line .marquee-item {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+.room-inner--tight {
+  padding-top: clamp(56px, 9vh, 100px);
+}
+.craft .room-inner:first-child {
+  padding-bottom: clamp(36px, 6vh, 64px);
+}
+.craft-lede {
+  margin-bottom: 0;
+}
+
+/* Libro de visitas: correo en vinilo y línea dibujada */
+.guest-mail-text {
+  display: inline;
+}
+.guest-mail-part {
+  display: inline-block;
+  white-space: nowrap;
+}
+.mail-ch {
+  display: inline-block;
+}
+.guest-mail-line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0.3em;
+  overflow: visible;
+}
+.guest-mail-line path {
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+@media (hover: hover) and (pointer: fine) {
+  .guest-mail:hover .guest-mail-line path {
+    stroke: #fff;
+  }
+}
+
+/* Luces apagadas al final y foco que sigue al cursor */
+.guestbook {
+  isolation: isolate;
+}
+.lights-off {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle 320px at var(--mx, 50%) var(--my, 50%), transparent 0, rgba(4, 7, 28, 0.35) 50%, rgba(4, 7, 28, 0.82) 100%);
+}
+.guestbook .room-inner {
+  position: relative;
+  z-index: 1;
+}
+.guestbook .floor--end {
+  position: relative;
+  z-index: 3;
+}
+.torch {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 250, 235, 0.32), rgba(255, 250, 235, 0.1) 40%, transparent 68%);
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+@media not ((hover: hover) and (pointer: fine)) {
+  .torch,
+  .lights-off {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .torch,
+  .lights-off {
+    display: none;
+  }
+}
+
+/* ================= v3: más visual ================= */
+
+/* Proyectos: celular que flota delante del cuadro */
+.exhibit-piece {
+  position: relative;
+}
+.phone {
+  position: absolute;
+  right: -5%;
+  bottom: -9%;
+  width: 21%;
+  min-width: 74px;
+  aspect-ratio: 390 / 844;
+  padding: 5px;
+  border-radius: 18px;
+  background: var(--ink);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3), 0 30px 40px -18px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+.phone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 13px;
+}
+.exhibit .work--small + .phone {
+  right: 12%;
+}
+@media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .phone {
+    width: auto;
+    height: 64%;
+    min-width: 0;
+    right: -7%;
+  }
+  .exhibit .work--small + .phone {
+    right: -9%;
+  }
+}
+
+/* Fichas: tecnologías en fichitas */
+.label-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0 4px;
+}
+.label-chips li {
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 5px 7px;
+  border: 1.5px solid var(--ink);
+}
+
+/* Trayectoria: logros como piezas */
+.timeline-when {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.timeline-picto {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  color: var(--green);
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+  max-width: 62rem;
+}
+.tile {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  padding: 16px 16px 18px;
+  background: var(--ink);
+  color: var(--yellow);
+}
+.tile .picto {
+  width: 30px;
+  height: 30px;
+  color: #fff;
+}
+/* Los bloques de logros alternan tinta, rojo y verde como piezas de una composición. */
+.tile:nth-child(6n + 2),
+.tile:nth-child(6n + 6) {
+  background: var(--red);
+}
+.tile:nth-child(6n + 4) {
+  background: var(--green);
+}
+.tile-big {
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem);
+  font-weight: 900;
+  font-stretch: 118%;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.tile-small {
+  color: #f3f0e2;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+@media (max-width: 699px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tile {
+    padding: 12px;
+  }
+}
+.langs div {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.meter {
+  display: flex;
+  gap: 4px;
+  flex-basis: 100%;
+}
+.meter i {
+  flex: 1;
+  height: 8px;
+  background: rgba(18, 18, 18, 0.18);
+}
+.meter i.on {
+  background: var(--ink);
+}
+
+/* Oficio: logos en lugar de lista */
+.stack-group ul.logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+.stack-group li.logo-tile {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  aspect-ratio: 1;
+  padding: 12px 8px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  line-height: 1.15;
+  white-space: normal;
+  text-align: center;
+  transition: translate 200ms var(--ease-out), rotate 200ms var(--ease-out), box-shadow 200ms var(--ease-out), background-color 200ms ease, color 200ms ease;
+}
+.stack-group li.logo-tile::after {
+  content: none;
+}
+.tech-mark {
+  width: 40px;
+  height: 40px;
+  fill: currentColor;
+  transition: fill 200ms ease, color 200ms ease;
+}
+.tech-mark--picto {
+  fill: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .stack-group li.logo-tile:hover {
+    translate: 0 -4px;
+    rotate: -1.5deg;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .stack-group li.logo-tile:hover svg.tech-mark:not(.tech-mark--picto) {
+    fill: var(--brand, var(--ink));
+  }
+  .stack-group li.logo-tile:hover .tech-mark--picto {
+    color: var(--green);
+  }
+}
+@media (max-width: 479px) {
+  .stack-group ul.logos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tech-mark {
+    width: 32px;
+    height: 32px;
+  }
+  .stack-group li.logo-tile {
+    font-size: 0.8125rem;
+  }
+}
+
+/* ================= v4: escenarios Bauhaus ================= */
+/* La entrada y una antesala antes de cada sala. Solo escritorio con movimiento permitido;
+   en celular o con movimiento reducido no existen y las salas siguen una tras otra. */
+.doorway,
+.portal {
+  display: none;
+}
+@media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .doorway {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+  .portal {
+    display: block;
+    position: relative;
+    height: 100vh;
+    background: var(--wall);
+    pointer-events: none;
+  }
+  .bh-stage {
+    /* Una unidad del lienzo 1600×1000 recortado al viewport, igual que el SVG (slice). */
+    --u: max(calc(100vw / 1600), calc(100vh / 1000));
+    --ox: 0.5;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .bh-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: calc(50% + (var(--cx) - 800) * var(--u)) calc(50% + (var(--cy) - 500) * var(--u));
+  }
+  .bh-layer [data-a='draw'] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .bh-target {
+    position: absolute;
+    left: calc(50% + (var(--cx) - 800) * var(--u) - var(--w) * var(--ox) * var(--u));
+    top: calc(50% + (var(--cy) - 500) * var(--u) - var(--w) * var(--oy) * var(--u));
+    width: calc(var(--w) * var(--u));
+    aspect-ratio: 1;
+    background: var(--tc);
+    transform-origin: calc(var(--ox) * 100%) calc(var(--oy) * 100%);
+  }
+  .bh-target--circle {
+    border-radius: 50%;
+  }
+  .bh-target--triangle {
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  .bh-room {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+  }
+  .bh-sign {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    color: var(--ink);
+    text-align: center;
+  }
+  .bh-sign--light {
+    color: #fff;
+  }
+  .bh-sign-n {
+    font-weight: 800;
+    font-stretch: 110%;
+    font-size: clamp(1rem, 1.3vw, 1.4rem);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .bh-sign-name {
+    font-weight: 900;
+    font-stretch: 125%;
+    font-size: clamp(3rem, 9vw, 9rem);
+    letter-spacing: -0.035em;
+    line-height: 0.9;
+  }
+  .bh-sign-arrow svg {
+    width: 56px;
+    height: 56px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
   }
 }
